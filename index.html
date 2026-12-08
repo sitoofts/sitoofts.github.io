@@ -1,21 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Minicraft+</title>
-    <script src="https://leaningtech.com"></script>
-    <style>
-      body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
-    </style>
-  </head>
-  <body>
-    <script>
-      (async function () {
-        await cheerpjInit();
-        cheerpjCreateDisplay(864, 576);
-        await cheerpjRunJar("/app/minicraft_plus.jar");
-      })();
-    </script>
-  </body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Minicraft+</title>
+    <script src="https://leaningtech.com"></script>
+  </head>
+  <body>
+    <script>
+      async function run() {
+        await cheerpjInit();
+        cheerpjCreateDisplay(864, 576);
+        await cheerpjRunJar("/app/minicraft_plus.jar");
+      }
+      run();
+    </script>
+  </body>
 </html>
-
