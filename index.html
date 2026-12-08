@@ -6,7 +6,18 @@
   </head>
   <body style="background:#000;color:#fff;font-family:monospace;margin:0;padding:10px;">
     <div id="status">Downloading CheerpJ 4.2...</div>
+    <pre id="logs" style="color:#0f0;font-size:12px;max-height:140px;overflow:auto;margin-top:8px;"></pre>
     <script>
+      const origLog = console.log;
+      const origErr = console.error;
+      const logBox = document.getElementById("logs");
+      function addLog(msg) {
+        logBox.textContent += msg + "\n";
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+      console.log = (...args) => { origLog(...args); addLog(args.join(" ")); };
+      console.error = (...args) => { origErr(...args); addLog("ERR: " + args.join(" ")); };
+
       const cdn = "https://" + "cjrtnc.leaningtech" + ".com/4.2/loader.js";
       const s = document.createElement("script");
       s.src = cdn;
@@ -19,12 +30,8 @@
           cheerpjCreateDisplay(864, 576);
           await cheerpjRunJar("/app/minicraft_plus.jar");
         } catch (err) {
-          status.innerText = "Details: " + JSON.stringify(err) + " | " + String(err);
-          console.error(err);
+          status.innerText = "Details: " + String(err);
         }
-      };
-      s.onerror = function () {
-        document.getElementById("status").innerText = "Failed to load: " + cdn;
       };
       document.head.appendChild(s);
     </script>
