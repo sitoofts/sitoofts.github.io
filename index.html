@@ -16,7 +16,7 @@
       const origLog = console.log;
       const origErr = console.error;
       console.log = (...args) => { origLog(...args); addLog(args.join(" ")); };
-      console.error = (...args) => { origErr(...args); addLog("ERR: " + args.join(" ")); };
+      console.error = (...args) => { origErr*...args); addLog("ERR: " + args.join(" ")); };
 
       const cdn = "https://" + "cjrtnc.leaningtech" + ".com/3.1/cj3loader.js";
       const s = document.createElement("script");
@@ -25,7 +25,9 @@
         const status = document.getElementById("status");
         try {
           status.innerText = "Initializing Java 8...";
-          await cheerpjInit();
+          await cheerpjInit({
+		    javaProperties: ["-Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.PollSelectorProvider"]
+		  });
           status.innerText = "Loading minicraft_plus-2.1.3.jar...";
           const res = await fetch("./minicraft_plus-2.1.3.jar");
           if (!res.ok) throw new Error("Failed to fetch jar: " + res.status);
