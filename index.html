@@ -5,12 +5,18 @@
     <title>Minicraft+</title>
     <script src="https://leaningtech.com"></script>
   </head>
-  <body>
+  <body style="background:#000;color:#fff;font-family:monospace;">
+    <div id="status">Loading CheerpJ...</div>
     <script>
       async function run() {
-        await cheerpjInit();
-        cheerpjCreateDisplay(864, 576);
-        await cheerpjRunJar("/app/minicraft_plus.jar");
+        try {
+          await cheerpjInit();
+          document.getElementById("status").innerText = "Starting Minicraft+...";
+          cheerpjCreateDisplay(864, 576);
+          await cheerpjRunJar("/app/minicraft_plus.jar");
+        } catch (e) {
+          document.getElementById("status").innerText = "Error: " + e;
+        }
       }
       run();
     </script>
