@@ -5,9 +5,9 @@
     <title>Minicraft+</title>
   </head>
   <body style="background:#000;color:#fff;font-family:monospace;margin:0;padding:10px;">
-    <div id="status">Downloading CheerpJ engine...</div>
+    <div id="status">Downloading CheerpJ 4.2...</div>
     <script>
-      const cdn = "https://" + "cjrtnc.leaningtech" + ".com/3.1/cj3loader.js";
+      const cdn = "https://" + "cjrtnc.leaningtech" + ".com/4.2/loader.js";
       const s = document.createElement("script");
       s.src = cdn;
       s.onload = async function () {
@@ -19,7 +19,8 @@
           cheerpjCreateDisplay(864, 576);
           await cheerpjRunJar("/app/minicraft_plus.jar");
         } catch (err) {
-          status.innerText = "Error: " + err.message;
+          status.innerText = "Details: " + JSON.stringify(err) + " | " + String(err);
+          console.error(err);
         }
       };
       s.onerror = function () {
