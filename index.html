@@ -25,7 +25,7 @@
         const status = document.getElementById("status");
         try {
           status.innerText = "Initializing Java 17...";
-          await cheerpjInit({ version: 17 });
+          await cheerpjInit();
           status.innerText = "Starting Minicraft+...";
           cheerpjCreateDisplay(864, 576);
           await cheerpjRunJar("/app/minicraft_plus.jar");
