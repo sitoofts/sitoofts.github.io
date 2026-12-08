@@ -3,14 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <title>Minicraft+</title>
-    <script src="https://cjrtnc.leaningtech.com/3.1/cj3loader.js"></script>
   </head>
-  <body style="background:#000;color:#fff;font-family:monospace;margin:0;">
-    <div id="status" style="padding:10px;">Loading CheerpJ...</div>
+  <body style="background:#000;color:#fff;font-family:monospace;margin:0;padding:10px;">
+    <div id="status">Downloading CheerpJ engine...</div>
     <script>
-      async function start() {
+      const cdn = "https://" + "cjrtnc.leaningtech" + ".com/3.1/cj3loader.js";
+      const s = document.createElement("script");
+      s.src = cdn;
+      s.onload = async function () {
         const status = document.getElementById("status");
         try {
+          status.innerText = "Initializing Java 17...";
           await cheerpjInit({ version: 17 });
           status.innerText = "Starting Minicraft+...";
           cheerpjCreateDisplay(864, 576);
@@ -18,8 +21,11 @@
         } catch (err) {
           status.innerText = "Error: " + err.message;
         }
-      }
-      start();
+      };
+      s.onerror = function () {
+        document.getElementById("status").innerText = "Failed to load: " + cdn;
+      };
+      document.head.appendChild(s);
     </script>
   </body>
 </html>
