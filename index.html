@@ -1,24 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Minicraft+</title>
     <script src="https://leaningtech.com"></script>
   </head>
-  <body style="background:#000;color:#fff;font-family:monospace;">
-    <div id="status">Loading Java 17...</div>
-    <script>
-      async function run() {
-        try {
-          await cheerpjInit({ version: 17 });
-          document.getElementById("status").innerText = "Launching Minicraft+...";
-          cheerpjCreateDisplay(864, 576);
-          await cheerpjRunJar("/app/minicraft_plus.jar");
-        } catch (e) {
-          document.getElementById("status").innerText = "Error: " + e;
-        }
+  <body style="background:#000;color:#fff;font-family:monospace;margin:0;">
+    <div id="status" style="padding:10px;">Loading CheerpJ...</div>
+    <script type="module">
+      try {
+        await cheerpjInit({ version: 17 });
+        document.getElementById("status").innerText = "Launching Minicraft+...";
+        cheerpjCreateDisplay(864, 576);
+        await cheerpjRunJar("/app/minicraft_plus.jar");
+      } catch (e) {
+        document.getElementById("status").innerText = "Error: " + e;
       }
-      run();
     </script>
   </body>
 </html>
