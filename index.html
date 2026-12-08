@@ -3,19 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <title>Minicraft+</title>
-    <script src="https://cjrtnc.leaningtech.com"></script>
   </head>
-  <body style="background:#000;color:#fff;font-family:monospace;margin:0;">
-    <div id="status" style="padding:10px;">Loading CheerpJ...</div>
-    <script type="module">
-      try {
-        await cheerpjInit({ version: 17 });
-        document.getElementById("status").innerText = "Launching Minicraft+...";
-        cheerpjCreateDisplay(864, 576);
-        await cheerpjRunJar("/app/minicraft_plus.jar");
-      } catch (e) {
-        document.getElementById("status").innerText = "Error: " + e;
+  <body style="background:#000;color:#fff;font-family:monospace;margin:0;padding:10px;">
+    <div id="status">Downloading CheerpJ engine...</div>
+    <script>
+      function loadScript(url) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = url;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Blocked or failed to load: " + url));
+          document.head.appendChild(s);
+        });
       }
+
+      async function start() {
+        const status = document.getElementById("status");
+        try {
+          try {
+            await loadScript("https://leaningtech.com");
+          } catch {
+            await loadScript("https://leaningtech.com");
+          }
+          status.innerText = "Initializing Java 17...";
+          await cheerpjInit({ version: 17 });
+          status.innerText = "Starting Minicraft+...";
+          cheerpjCreateDisplay(864, 576);
+          await cheerpjRunJar("/app/minicraft_plus.jar");
+        } catch (err) {
+          status.innerText = err.message;
+        }
+      }
+      start();
     </script>
   </body>
 </html>
